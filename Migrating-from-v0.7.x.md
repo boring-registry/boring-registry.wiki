@@ -1,5 +1,3 @@
-# Migrating from v0.7.x
-
 This guide intends to give an overview on the breaking changes introduced in `v0.8.0`, as well as a how-to guide for the migration from `v0.7.x`.
 
 ## Breaking changes introduced in `v0.8.0`
