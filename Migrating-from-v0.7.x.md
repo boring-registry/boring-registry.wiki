@@ -43,9 +43,9 @@ For `v0.8.0`, the storage layout is:
         ├── signing-keys.json
         └── dummy
             ├── terraform-provider-dummy_0.1.0_SHA256SUMS
-            └── terraform-provider-dummy_0.1.0_SHA256SUMS.sig
-                ├── terraform-provider-dummy_0.1.0_linux_amd64.zip
-                └── terraform-provider-dummy_0.1.0_linux_arm64.zip
+            ├── terraform-provider-dummy_0.1.0_SHA256SUMS.sig
+            ├── terraform-provider-dummy_0.1.0_linux_amd64.zip
+            └── terraform-provider-dummy_0.1.0_linux_arm64.zip
 ```
 
 ## Migration guide
