@@ -5,29 +5,47 @@ This guide intends to give an overview on the breaking changes introduced in `v0
 ### Internal storage layout
 
 The internal storage layout within the S3/GCS storage backends was changed.
-For Terraform modules in `v0.7.0` and before, we used:
+For Terraform modules and providers in `v0.7.0` and before, we used:
 ```shell
-bucket
-└── <bucket_prefix>
-    └── modules
-        └── namespace=hashicorp
-            └── name=tls-private-key
-                └── provider=aws
-                    ├── version=0.1.0
-                    │   └── hashicorp-tls-private-key-aws-0.1.0.tar.gz
-                    └── version=0.1.1
-                        └── hashicorp-tls-private-key-aws-0.1.1.tar.gz
+<bucket_prefix>
+├── modules
+│   └── namespace=hashicorp
+│       └── name=tls-private-key
+│           └── provider=aws
+│               ├── version=0.1.0
+│               │   └── hashicorp-tls-private-key-aws-0.1.0.tar.gz
+│               └── version=1.1.1
+│                   └── hashicorp-tls-private-key-aws-0.1.1.tar.gz
+└── providers
+    └── namespace=tier
+        ├── signing-keys.json
+        └── name=dummy
+            ├── terraform-provider-dummy_0.1.0_SHA256SUMS
+            ├── terraform-provider-dummy_0.1.0_SHA256SUMS.sig
+            └── version=0.1.0
+                └── os=linux
+                    ├── arch=amd64
+                    │   └── terraform-provider-dummy_0.1.0_linux_amd64.zip
+                    └── arch=arm64
+                        └── terraform-provider-dummy_0.1.0_linux_arm64.zip
 ```
 For `v0.8.0`, the storage layout is:
 ```shell
-bucket
-└── <bucket_prefix>
-    └── modules
-        └── hashicorp
-            └── tls-private-key
-                └── aws
-                    ├── hashicorp-tls-private-key-aws-0.1.0.tar.gz
-                    └── hashicorp-tls-private-key-aws-0.1.1.tar.gz
+<bucket_prefix>
+├── modules
+│   └── hashicorp
+│       └── tls-private-key
+│           └── aws
+│               ├── hashicorp-tls-private-key-aws-0.1.0.tar.gz
+│               └── hashicorp-tls-private-key-aws-0.1.1.tar.gz
+└── providers
+    └── tier
+        ├── signing-keys.json
+        └── dummy
+            ├── terraform-provider-dummy_0.1.0_SHA256SUMS
+            └── terraform-provider-dummy_0.1.0_SHA256SUMS.sig
+                ├── terraform-provider-dummy_0.1.0_linux_amd64.zip
+                └── terraform-provider-dummy_0.1.0_linux_arm64.zip
 ```
 
 ## Migration guide
