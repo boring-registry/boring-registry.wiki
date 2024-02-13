@@ -50,7 +50,7 @@ For `v0.8.0`, the storage layout is:
 
 ## Migration guide
 
-1. Build or download the latest `boring-registry` binary
+1. Build or download `boring-registry` binary version `v0.8.0` to `v0.13.2`. The migrate command was removed in later releases
 
 2. Make sure you're authenticated and authorized with sufficient permissions to make changes to S3/GCS
    * For AWS, the `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` and `AWS_DEFAULT_REGION` environment variables should be set
